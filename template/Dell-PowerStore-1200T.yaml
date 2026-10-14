@@ -1,0 +1,123 @@
+manufacturer: Dell
+model: PowerStore 1200T
+slug: dell-powerstore-1200t
+u_height: 2
+is_full_depth: true
+comments: "Dell PowerStore 1200T All-Flash Storage. Gabinete 2U com nós ativo-ativo duplos. 25 slots NVMe de 2,5\" (21 para dados + 4 para NVRAM)."
+weight: 45.36
+weight_unit: kg
+
+# Fontes de alimentação (PSUs redundantes duplas)
+power-ports:
+  - name: PSU1
+    type: iec-60320-c14
+    maximum_draw: 1480
+  - name: PSU2
+    type: iec-60320-c14
+    maximum_draw: 1480
+
+# Interfaces de console/gerenciamento (uma porta de serviço e uma de gerenciamento por nó)
+interfaces:
+  - name: Mgmt-NodeA
+    type: 1000base-t
+    mgmt_only: true
+    description: "Porta de Gerenciamento Dedicada - Nó A"
+  - name: Mgmt-NodeB
+    type: 1000base-t
+    mgmt_only: true
+    description: "Porta de Gerenciamento Dedicada - Nó B"
+  - name: Service-NodeA
+    type: 1000base-t
+    mgmt_only: true
+    description: "Porta de Serviço (Configuração Inicial) - Nó A"
+  - name: Service-NodeB
+    type: 1000base-t
+    mgmt_only: true
+    description: "Porta de Serviço (Configuração Inicial) - Nó B"
+
+  # Portas front-end embarcadas (4 por nó)
+  - name: NodeA-Eth1
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 1 - Nó A"
+  - name: NodeA-Eth2
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 2 - Nó A"
+  - name: NodeA-Eth3
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 3 - Nó A"
+  - name: NodeA-Eth4
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 4 - Nó A"
+  - name: NodeB-Eth1
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 1 - Nó B"
+  - name: NodeB-Eth2
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 2 - Nó B"
+  - name: NodeB-Eth3
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 3 - Nó B"
+  - name: NodeB-Eth4
+    type: 25gbase-x-sfp28
+    description: "Porta Embarcada 4 - Nó B"
+
+# Slots de módulos (2 slots opcionais de I/O por nó, para placas FC ou Ethernet)
+module-bays:
+  - name: NodeA-IOModule-1
+    position: "Slot 1 - Nó A"
+  - name: NodeA-IOModule-2
+    position: "Slot 2 - Nó A"
+  - name: NodeB-IOModule-1
+    position: "Slot 1 - Nó B"
+  - name: NodeB-IOModule-2
+    position: "Slot 2 - Nó B"
+
+# Portas traseiras de expansão (QSFP 100GbE para conexão com gabinetes de expansão)
+rear-ports:
+  - name: NodeA-Expansion1
+    type: qsfp28
+    positions: 1
+    description: "Expansão Backend Nó A (100GbE)"
+  - name: NodeA-Expansion2
+    type: qsfp28
+    positions: 1
+    description: "Expansão Backend Nó A (100GbE)"
+  - name: NodeB-Expansion1
+    type: qsfp28
+    positions: 1
+    description: "Expansão Backend Nó B (100GbE)"
+  - name: NodeB-Expansion2
+    type: qsfp28
+    positions: 1
+    description: "Expansão Backend Nó B (100GbE)"
+
+# Itens de inventário (para modelagem dos slots de unidades)
+inventory-items:
+  - name: "Slot de Unidade 0"
+    manufacturer: ""
+    part_id: ""
+    description: "Slot para SSD/SCM NVMe de 2,5\""
+  - name: "Slot de Unidade 1"
+    manufacturer: ""
+    part_id: ""
+    description: "Slot para SSD/SCM NVMe de 2,5\""
+  - name: "Slot de Unidade 2"
+    manufacturer: ""
+    part_id: ""
+    description: "Slot para SSD/SCM NVMe de 2,5\""
+  - name: "Slot NVRAM 21"
+    manufacturer: ""
+    part_id: ""
+    description: "Reservado para Cache de Escrita NVRAM"
+  - name: "Slot NVRAM 22"
+    manufacturer: ""
+    part_id: ""
+    description: "Reservado para Cache de Escrita NVRAM"
+  - name: "Slot NVRAM 23"
+    manufacturer: ""
+    part_id: ""
+    description: "Reservado para Cache de Escrita NVRAM"
+  - name: "Slot NVRAM 24"
+    manufacturer: ""
+    part_id: ""
+    description: "Reservado para Cache de Escrita NVRAM"
